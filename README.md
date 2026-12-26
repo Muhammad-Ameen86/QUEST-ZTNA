@@ -1,4 +1,4 @@
-# 🛡️ QUEST Identity-Based Zero Trust Network Access
+﻿# 🛡️ QUEST Identity-Based Zero Trust Network Access
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Flask](https://img.shields.io/badge/Flask-3.x-black)
@@ -162,5 +162,9 @@ quest-ztna/
 - Events and revocations are lost on restart.
 - `X-Forwarded-For` is trusted, and user login and logout lack CSRF tokens.
 
-## 👥 Authors
-**Muhammad Ameen Rajper** (Information Technology) and **Zehra Batool** (Cyber Security), QUEST Nawabshah · [GitHub](https://github.com/Muhammad-Ameen86)
+## Authors
+- **Muhammad Ameen Rajper** (Information Technology), [GitHub](https://github.com/Muhammad-Ameen86)
+- **Zehra Batool** (Cyber Security), [GitHub](https://github.com/zehra218)
+
+QUEST Nawabshah
+
