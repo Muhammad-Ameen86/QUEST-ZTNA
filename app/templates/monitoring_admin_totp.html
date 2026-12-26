@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}SOC verify{% endblock %}
+{% block body %}
+<div class="card narrow">
+<h2>Administrator verification</h2><p>Enter your 6-digit code.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post">{% if setup_required %}<p>First-time setup. Add this key to your authenticator app:</p><p><code>{{ setup_secret }}</code></p>{% endif %}<input name="totp_code" placeholder="6-digit code" inputmode="numeric" maxlength="6" required autofocus><button type="submit">Verify</button></form>
+</div>
+{% endblock %}

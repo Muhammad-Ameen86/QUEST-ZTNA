@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}SOC monitoring{% endblock %}
+{% block body %}<div class="content">
+<div class="card"><h2>SOC Monitoring</h2>
+<p>Signed in as {{ admin_username }} · <a class="btn" href="{{ url_for('monitoring_admin_logout') }}">Log out</a></p></div>
+<div class="card"><h3>Monitored session</h3><p id="session">Loading…</p><button id="kill" disabled>Terminate session</button></div>
+<h3>Security Overview</h3><div class="grid" id="stats"></div>
+<div class="card"><h3>Security Activity</h3><div class="bars" id="bars"></div></div>
+<div class="two"><div class="card"><h3>Continuous Verification</h3><div class="ring" id="ring"></div><p class="big" id="ratio" style="font-size:14px"></p></div><div class="card"><h3>Session Security</h3><div class="big" id="left">-</div></div></div>
+<div class="card scroll"><h3>Recent security events</h3><table><thead><tr><th>Time</th><th>Event</th><th>User</th><th>Department</th><th>Resource</th><th>Status</th><th>Message</th></tr></thead><tbody id="events"></tbody></table></div></div>
+{% endblock %}
+{% block script %}<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text ?? "-"; return e; };
+let sessionId = null;
+async function refresh() {
+  const r = await fetch("/monitor-data");
+  if (r.status === 401) { location.href = "/monitoring/login"; return; }
+  const d = await r.json();
+  sessionId = d.session_id;
+  $("session").textContent = d.username
+    ? `${d.username} | ${d.department} | ${d.client_ip} | ${d.session_status} | ${Math.floor(d.remaining_seconds / 60)}m ${d.remaining_seconds % 60}s left | last verified ${d.last_verification} | RADIUS: ${d.radius}`
+    : d.session_status;
+  const st = d.statistics, max = Math.max(1, ...Object.values(st));
+  $("bars").replaceChildren(...Object.entries(st).map(([k, v]) => {
+    const c = el("div", ""), b = el("i", ""); b.style.height = (v / max * 130) + "px";
+    c.append(el("span", v), b, el("span", k.replaceAll("_", " "))); return c; }));
+  const keys = Object.keys(st), ok = st[keys.find(k => /verif.*succ/i.test(k))] || 0, bad = st[keys.find(k => /verif.*fail/i.test(k))] || 0;
+  if (ok + bad) $("ring").style.background = `conic-gradient(#10b981 ${ok / (ok + bad) * 360}deg, #ef4444 0)`;
+  $("ratio").textContent = `${ok} successful, ${bad} failed`;
+  $("left").textContent = d.username ? `${Math.floor(d.remaining_seconds / 60)}m ${d.remaining_seconds % 60}s` : "-";
+  $("kill").disabled = d.session_status !== "Active";
+  $("stats").replaceChildren(...Object.entries(d.statistics).map(([k, v]) => {
+    const c = el("div", `${k.replaceAll("_", " ")}: ${v}`); c.className = "card"; return c; }));
+  $("events").replaceChildren(...d.recent_events.map(e => {
+    const row = document.createElement("tr");
+    row.append(...["time", "event", "username", "department", "resource", "status", "message"].map(k => el("td", e[k])));
+    return row; }));
+}
+$("kill").onclick = async () => {
+  const r = await fetch("/monitoring/terminate-session", { method: "POST",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": {{ csrf_token|tojson }} },
+    body: JSON.stringify({ session_id: sessionId }) });
+  const d = await r.json();
+  alert(d.message || d.error);
+  refresh();
+};
+refresh();
+setInterval(refresh, 2000);
+</script>{% endblock %}

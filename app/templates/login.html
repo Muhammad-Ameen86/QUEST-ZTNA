@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block body %}<div class="split"><section class="blue"><h1>🛡️ QUEST</h1><h2>Identity Based Zero Trust Network Access</h2><p>Enterprise Identity Portal</p>
+<p>🔒 <b>Zero Trust Security</b><br>Never trust, always verify.</p><p>👤 <b>Identity Verification</b><br>Authentication powered by FreeRADIUS.</p><p>🏢 <b>Department Access</b><br>Cyber Security and Finance resources are isolated.</p></section>
+<section><div class="card narrow"><h2>Secure Sign In</h2><p>Authenticate using your enterprise credentials</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post"><input name="username" placeholder="Username (FreeRADIUS or SOC admin)" required autofocus><input type="password" name="password" placeholder="Password" required><button type="submit">Secure Sign In</button></form>
+<p><small>Cyber Security · Finance</small></p></div></section></div>{% endblock %}

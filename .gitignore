@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+totp_secrets.json
+totp_secrets.json.tmp
+*.log

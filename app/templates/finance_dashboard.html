@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Finance{% endblock %}
+{% block body %}<div class="side"><nav class="blue"><h2>🏛️ QUEST</h2><small>Finance Department</small><p>Dashboard</p><p>Financial Reports</p><p>Payroll</p><p>Budget Analysis</p><p>Audit Logs</p><p>Profile</p><p><a href="{{ url_for('logout') }}">Logout</a></p></nav>
+<section class="content"><span class="badge">✔ Zero Trust Verified</span><h2>Finance Dashboard</h2><p>Welcome, <b>{{ username }}</b></p>
+<div class="grid"><div class="card">👤<br>User<b>{{ username }}</b></div><div class="card">🔑<br>Sign-in<b>2FA</b></div><div class="card">🗄️<br>FreeRADIUS<b>Authenticated</b></div><div class="card">🏢<br>Department<b>{{ department }}</b></div></div>
+<p>Continuous verification: <b id="state">Active</b></p>
+<div class="card scroll"><h3>Authorized Resources</h3><table><tr><th>Resource</th><th>Status</th></tr><tr><td>Payroll System</td><td>Accessible</td></tr><tr><td>Financial Reports</td><td>Accessible</td></tr><tr><td>Budget Management</td><td>Accessible</td></tr><tr><td>Audit Records</td><td>Accessible</td></tr></table></div></section></div>{% endblock %}
+{% block script %}<script>
+const timer = setInterval(async () => {
+  const r = await fetch("/verify-session");
+  const ok = r.ok;
+  document.getElementById("state").textContent = ok ? "Verified at " + new Date().toLocaleTimeString() : "Session ended";
+  if (!ok) { clearInterval(timer); location.href = "/"; }
+}, 30000);
+</script>{% endblock %}

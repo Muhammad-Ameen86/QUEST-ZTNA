@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} | QUEST ZTNA</title>
+<style>
+body{margin:0;font-family:Poppins,"Segoe UI",sans-serif;background:#eef3fb;color:#1e293b}
+main{min-height:100vh}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #0b3d9115}
+.narrow{max-width:390px;margin:8vh auto;text-align:center}
+.narrow h2{color:#0ea5e9}
+input{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #bcd;font:inherit}
+button,.btn{background:#1149a8;color:#fff;border:0;border-radius:8px;padding:11px 18px;text-decoration:none;cursor:pointer;display:inline-block;font:inherit}
+.narrow button{width:100%}
+.error{color:#dc2626}
+.blue{background:linear-gradient(160deg,#0b2f75,#1457c9);color:#fff;padding:32px}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.side{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.side nav p{padding:8px 10px;margin:4px 0;border-radius:6px}.side nav p:first-of-type{background:#ffffff26}
+.side nav a{color:#fff}
+.content{padding:24px;min-width:0}
+.badge{float:right;background:#dcfce7;color:#15803d;border-radius:20px;padding:6px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.grid .card{margin:0;text-align:center}.grid b{display:block;font-size:26px;color:#1149a8}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#1149a8;color:#fff}td,th{text-align:left;padding:9px;border-bottom:1px solid #dbe4f0}
+code{word-break:break-all}
+.bars{display:flex;gap:10px;align-items:flex-end;height:170px}.bars div{flex:1;text-align:center;font-size:11px}
+.bars i{display:block;background:#2563eb;border-radius:4px 4px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ring{width:140px;height:140px;border-radius:50%;margin:auto;-webkit-mask:radial-gradient(#0000 55%,#000 56%);mask:radial-gradient(#0000 55%,#000 56%);background:#cbd5e1}
+.big{font-size:36px;color:#1149a8;text-align:center}
+@media(max-width:760px){.split,.side,.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>{% block body %}{% endblock %}</main>{% block script %}{% endblock %}</body>
+</html>

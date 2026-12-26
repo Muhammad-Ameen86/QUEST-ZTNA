@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Cyber Security{% endblock %}
+{% block body %}<div class="side"><nav class="blue"><h2>🛡️ QUEST</h2><small>Cyber Security Department</small><p>Dashboard</p><p>Network Monitoring</p><p>Vulnerability Scanner</p><p>Security Reports</p><p>User Sessions</p><p>Profile</p><p><a href="{{ url_for('logout') }}">Logout</a></p></nav>
+<section class="content"><span class="badge">✔ Zero Trust Verified</span><h2>Cyber Security Dashboard</h2><p>Welcome, <b>{{ username }}</b></p>
+<div class="grid"><div class="card">👤<br>User<b>{{ username }}</b></div><div class="card">🔑<br>Sign-in<b>2FA</b></div><div class="card">🗄️<br>FreeRADIUS<b>Authenticated</b></div><div class="card">🏢<br>Department<b>{{ department }}</b></div></div>
+<p>Continuous verification: <b id="state">Active</b></p>
+<div class="card scroll"><h3>Authorized Resources</h3><table><tr><th>Resource</th><th>Status</th></tr><tr><td>Threat Intelligence</td><td>Accessible</td></tr><tr><td>Incident Response</td><td>Accessible</td></tr><tr><td>Security Reports</td><td>Accessible</td></tr><tr><td>Vulnerability Reports</td><td>Accessible</td></tr></table></div></section></div>{% endblock %}
+{% block script %}<script>
+const timer = setInterval(async () => {
+  const r = await fetch("/verify-session");
+  const ok = r.ok;
+  document.getElementById("state").textContent = ok ? "Verified at " + new Date().toLocaleTimeString() : "Session ended";
+  if (!ok) { clearInterval(timer); location.href = "/"; }
+}, 30000);
+</script>{% endblock %}
